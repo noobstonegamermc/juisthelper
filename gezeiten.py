@@ -1,4 +1,4 @@
-"""Holt die BSH-Gezeiten für Juist, Hafen und schreibt gezeiten.json."""
+"""Holt die BSH-Gezeiten für Juist, Seeseite und schreibt gezeiten.json."""
 import json, urllib.request
 
 BASIS = "https://gezeiten.bsh.de/data"
@@ -8,7 +8,7 @@ def lade(url):
         return json.load(antwort)
 
 station = next(s for s in lade(f"{BASIS}/tides_overview.json")["gauges"]
-               if s["seo_id"] == "juist_hafen")
+               if s["seo_id"] == "juist_seeseite")
 daten = lade(f"{BASIS}/DE_{station['bshnr'].rjust(5, '_')}_tides.json")
 
 ereignisse = sorted(
