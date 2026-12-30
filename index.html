@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>noobstonegamermc</title>
+<style>
+:root{color-scheme:light;--bg:#c6c9c2;--block:#e4e6e0;--hell:#fff;--dunkel:#6d716a;--text:#1d211c;--leise:#474c45;--gras:#3f7d26}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#25272c;--block:#3a3d45;--hell:#5d616c;--dunkel:#121317;--text:#f0f1ec;--leise:#bfc2bb;--gras:#6fb846}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:calc(2.5rem + env(safe-area-inset-top)) 1rem calc(2rem + env(safe-area-inset-bottom))}
+.wuerfel{width:80px;height:80px;border:4px solid var(--dunkel);background:linear-gradient(var(--gras) 30%,transparent 30%),conic-gradient(#8b8f8a 25%,#70746f 0 50%,#9da19c 0 75%,#7c807b 0) 0 0/24px 24px}
+h1{font-size:clamp(1.6rem,8.5vw,3rem);font-weight:900;margin:1rem 0 2rem;text-shadow:3px 3px 0 var(--hell);overflow-wrap:anywhere}
+.knopf,.modul{color:inherit;text-decoration:none;background:var(--block);border:4px solid;border-color:var(--hell) var(--dunkel) var(--dunkel) var(--hell)}
+.knopf:active,.modul:active{border-color:var(--dunkel) var(--hell) var(--hell) var(--dunkel)}
+a:focus-visible{outline:3px solid var(--gras);outline-offset:2px}
+.modul{display:flex;gap:1rem;align-items:center;padding:1rem;margin-bottom:.75rem}
+.modul i{font-style:normal;font-size:2rem}
+.modul b{display:block;font-size:1.15rem}
+.modul span{color:var(--leise)}
+#fenster{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#fenster[hidden]{display:none}
+#fenster header{display:flex;gap:1rem;align-items:center;padding:.5rem}
+.knopf{padding:.25rem .9rem}
+iframe{flex:1;width:100%;border:0}
+</style>
+</head>
+<body>
+<main>
+  <div class="wuerfel" aria-hidden="true"></div>
+  <h1>noobstonegamermc</h1>
+  <nav id="liste" aria-label="Module"></nav>
+</main>
+<div id="fenster" hidden>
+  <header><a class="knopf" href="#">Zurück</a><b id="titel"></b></header>
+</div>
+<script>
+/* NEUES MODUL: HTML-Datei neben diese index.html legen und unten eine Zeile ergänzen.
+   datei: öffnet sich innerhalb der Seite. url: externer Link.
+   Dateinamen exakt schreiben (Groß-/Kleinschreibung zählt). */
+const MODULE = [
+  {name:"Skill-Marathon", text:"Neon Dash mit 40 Leveln und weitere Spiele", icon:"🎮", datei:"Skill-Marathon.html"},
+  {name:"Juist-Helper", text:"Zur Juist-Seite", icon:"🏝️", url:"https://noobstonegamermc.github.io/juisthelper/"},
+];
+
+const $ = id => document.getElementById(id);
+
+for (const m of MODULE) {
+  const a = document.createElement("a");
+  a.className = "modul";
+  a.href = m.url || "#" + encodeURIComponent(m.datei);
+  a.innerHTML = `<i aria-hidden="true">${m.icon}</i><div><b>${m.name}</b><span>${m.text}</span></div>`;
+  $("liste").append(a);
+}
+
+function zeigen() {
+  $("fenster").querySelector("iframe")?.remove();
+  const m = MODULE.find(x => x.datei && location.hash === "#" + encodeURIComponent(x.datei));
+  $("fenster").hidden = !m;
+  document.documentElement.style.overflow = m ? "hidden" : "";
+  if (!m) return;
+  $("titel").textContent = m.name;
+  const f = document.createElement("iframe");
+  f.title = m.name;
+  f.allow = "fullscreen; autoplay";
+  f.onload = () => f.contentWindow.focus();
+  f.src = m.datei;
+  $("fenster").append(f);
+}
+addEventListener("hashchange", zeigen);
+zeigen();
+</script>
+</body>
+</html>
